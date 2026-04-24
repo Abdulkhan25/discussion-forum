@@ -19,15 +19,20 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html>
+      <body>
+        <nav>
+          <a href="/">Home</a> |{" "}
+          <a href="/new-thread">New Thread</a> |{" "}
+          <a href="/login">Login</a>
+        </nav>
+
+        <div className="container">{children}</div>
+      </body>
     </html>
   );
 }
